@@ -1,0 +1,6 @@
+dataset,protocol,fitting_users,items,fit_edges,evaluation_users_nonempty_targets,evaluation_users_total,active_fitting_users,valid_users_with_empty_history,fit_source,truth_source
+lastfm,shared_user_edge_split,1880,4489,42135,1858,1880,1878,2,data/npz/lastfm_train.npz,data/npz/lastfm_test.npz
+gowalla,shared_user_edge_split,29858,40981,810128,29858,29858,29858,0,data/npz/gowalla_train.npz,data/npz/gowalla_test.npz
+yelp2018,shared_user_edge_split,31668,38048,1237259,31668,31668,31668,0,data/npz/yelp2018_train.npz,data/npz/yelp2018_test.npz
+amazon-book,shared_user_edge_split,52643,91599,2380730,52639,52643,52643,0,data/npz/amazon-book_train.npz,data/npz/amazon-book_test.npz
+ml20m,disjoint_user_fold_in,116677,20108,8538846,10000,10000,116677,0,data/npz/ml20m_fit_train.npz,data/npz/ml20m_eval_gt.npz

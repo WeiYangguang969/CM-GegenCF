@@ -1,0 +1,42 @@
+# Generated data, local upstream source downloads and experiment outputs
+/data/npz/*
+/data/raw/
+/data/external/
+/results/
+/runs/
+/logs/
+/output/
+/tmp/
+/third_party/
+/Mem-GF-official-baseline/
+
+# Compiled native libraries and build products
+*.dll
+*.so
+*.dylib
+*.o
+*.obj
+*.lib
+*.exp
+*.exe
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Interaction matrices and per-user predictions are generated locally
+*.npz
+*.npy
+*.pt
+*.pth
+*.pkl
+*.pickle
+*.zip

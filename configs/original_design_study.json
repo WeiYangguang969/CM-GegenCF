@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-24",
+  "purpose": "Preserve the historical complete score; test query-conditioned intermediate support and conditional local/spectral contributions",
+  "datasets": ["amazon-book", "gowalla"],
+  "split_root": "results/paper_v2_20261124/splits",
+  "split_seed": 20261125,
+  "exclude_prior_partitions": "results/redesign_20261124",
+  "selection_seed": 20261126,
+  "evaluation_users": 2048,
+  "certificate_users": 128,
+  "batch_size": 16,
+  "random_support_seed": 20261126,
+  "threads_per_process": 1,
+  "tuning_trials": 0,
+  "weights": "Unchanged per-dataset configs/proposed_model.yaml; no new parameter selection",
+  "anchor_policy": "Original fit anchors retained. Frozen interventions keep original query alpha; recompute interventions only update query alpha, not fit anchors.",
+  "variants": {
+    "original": {},
+    "degree_frozen": {"support": "degree"},
+    "random_frozen": {"support": "random"},
+    "degree_recompute": {"support": "degree", "damping": "recompute"},
+    "random_recompute": {"support": "random", "damping": "recompute"},
+    "degree_norm_matched": {"support": "degree", "norm_match_original": true},
+    "random_norm_matched": {"support": "random", "norm_match_original": true},
+    "full_frozen": {"support": "full"},
+    "full_recompute": {"support": "full", "damping": "recompute"},
+    "ordinary_frozen": {"kernel": "ordinary"},
+    "ordinary_recompute": {"kernel": "ordinary", "damping": "recompute"},
+    "no_local_frozen": {"local_enabled": false},
+    "no_spectral_frozen": {"spectral_enabled": false},
+    "no_corrections_frozen": {"local_enabled": false, "spectral_enabled": false},
+    "top64_frozen": {"m_keep": 64},
+    "top128_frozen": {"m_keep": 128},
+    "top512_frozen": {"m_keep": 512}
+  },
+  "primary": {
+    "metric": "N@20",
+    "pairs": [["original", "degree_frozen"], ["original", "random_frozen"]],
+    "holm_family_size": 4,
+    "test": "two-sided paired t; positive delta plus Holm p<0.05 is supportive",
+    "bootstrap_samples": 2000
+  },
+  "secondary": {
+    "local_increment": "original - no_local_frozen",
+    "spectral_increment": "original - no_spectral_frozen",
+    "ranking_interaction": "original - no_local_frozen - no_spectral_frozen + no_corrections_frozen",
+    "holm_family_size": 6,
+    "interpretation": "Frozen original multiplier direct scoring interventions; metric interaction is not a theorem about representation complementarity"
+  },
+  "exploratory": {
+    "pairs": [["original", "degree_recompute"], ["original", "random_recompute"], ["original", "degree_norm_matched"], ["original", "random_norm_matched"], ["original", "full_frozen"], ["original", "full_recompute"], ["original", "ordinary_frozen"], ["original", "ordinary_recompute"]],
+    "holm_family_size": 16,
+    "m_sweep": "Descriptive fixed-alpha support-budget response; no winner selection"
+  },
+  "certificate": {
+    "scope": "Analytical localization error L_all-L_S, not the withdrawn spectral projection-tail bound",
+    "bound": "theta*(P-D)1, with theta=max omitted cavity score",
+    "secondary_bound": "(P-D)*(omitted cavity signal), diagnostic only",
+    "target": "Full-support scores at frozen original multiplier and at recomputed query multiplier, identical fit anchors and residual",
+    "numerics": "Real-arithmetic sufficient conditions plus float32 numerical audit, not a machine-verified floating-point guarantee",
+    "topk": 20,
+    "audit_atol": 0.00001,
+    "audit_rtol": 0.00001
+  },
+  "limits": [
+    "All benchmark history informed research; these are unused users from existing training-derived splits, not a new blind benchmark test",
+    "No original benchmark test files are read by the runner",
+    "Population, protocol and source hashes frozen before scoring",
+    "Degree/random support selects the same count from positive cavity entries; support-edge work can differ",
+    "Original query multiplier remains policy-dependent in frozen interventions; recompute controls are separately reported",
+    "No significance does not prove equivalence; no noninferiority claim or universal NB superiority",
+    "Scoring coefficients and historical model remain unchanged; all failures and negative/null outcomes retained",
+    "Shared computation timings are not isolated per-model efficiency measurements"
+  ]
+}

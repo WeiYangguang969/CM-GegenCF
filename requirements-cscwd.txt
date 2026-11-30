@@ -1,0 +1,4 @@
+-r requirements.txt
+# Versions used by the completed CSCWD calibration/reporting study.
+torch==2.5.1
+matplotlib==3.10.9

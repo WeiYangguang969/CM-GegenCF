@@ -1,0 +1,25 @@
+{
+  "datasets": ["lastfm", "gowalla", "yelp2018", "amazon-book", "ml20m"],
+  "validation_users": 1024,
+  "holdout_fraction": 0.2,
+  "split_seed": 20261131,
+  "selection": ["N@20 descending", "R@20 descending", "candidate_id ascending"],
+  "batch_size": 32,
+  "cheby_device": "cuda",
+  "blas_threads": 1,
+  "p3alpha": {"alpha": [0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5], "beta": 0.0},
+  "rp3beta": {"alpha": 1.0, "beta": [0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0]},
+  "chebycf": {
+    "K": 8,
+    "seed": 2024,
+    "lastfm": {"eta": 256, "beta": 0.2, "phi": [7.5, 15.0, 30.0], "alpha": [0.0, 0.1, 0.3], "origin": "bounded grid around pinned author LastFM parameters; local dataset is different"},
+    "gowalla": {"eta": 512, "beta": 0.4, "phi": [0.75, 1.5, 3.0], "alpha": [0.0, 0.2, 0.5], "origin": "bounded grid around pinned author Gowalla parameters"},
+    "amazon-book": {"eta": 512, "beta": 0.0, "phi": [5.0, 10.0, 20.0], "alpha": [0.0, 0.2, 0.5], "origin": "bounded grid around pinned author Amazon parameters"},
+    "yelp2018": {"eta": 512, "beta": 0.0, "phi": [1.5, 10.0, 15.0], "alpha": [0.0, 0.2, 0.5], "origin": "predeclared transfer grid; no author dataset-specific setting is claimed"},
+    "ml20m": {"eta": 512, "beta": 0.0, "phi": [1.5, 10.0, 15.0], "alpha": [0.0, 0.2, 0.5], "origin": "predeclared transfer grid; disjoint-user fold-in"}
+  },
+  "scope": "New baseline configurations are selected using fitting data only, refitted on the original benchmark fitting graph, and evaluated once on the original full test population. Historical model development already inspected benchmark tests; this extension is not a fresh blind benchmark. Nine candidates each does not equalize earlier methods' tuning budgets.",
+  "random_walk_implementation": "Exact unpruned original transition formulas: P3alpha raises transitions elementwise before three hops; RP3beta fixes alpha=1 and applies the destination-degree penalty. No item-neighbor topK truncation or row-normalized similarity extension.",
+  "ml20m_validation": "Remove all selected validation users' edges from fitting; expose 80 percent of their history as fold-in queries and reserve the rest as validation targets. All original fitting users are restored for final benchmark fitting.",
+  "cheby_implementation": "Pinned author coefficient formula, SciPy ARPACK singular factors at declared rank and seed, torch sparse float32 propagation on the declared device. No dense item Gram; no rank reduction after resource failure. Numerical score checks against the existing CPU author-formula reference."
+}

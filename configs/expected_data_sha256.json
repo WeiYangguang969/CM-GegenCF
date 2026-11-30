@@ -1,0 +1,56 @@
+{
+  "yelp2018": {
+    "yelp2018_train.npz": {
+      "sha256": "4bb10922618c0e726bb8b2a24245233a8e63e04c8562996e2f3bba57ff859263",
+      "size_bytes": 2876949
+    },
+    "yelp2018_test.npz": {
+      "sha256": "ecbeebc5e5ecdac34da1c36a13d9e78f60d4c81544b8a6f945cf817628b19fa2",
+      "size_bytes": 837330
+    }
+  },
+  "amazon-book": {
+    "amazon-book_train.npz": {
+      "sha256": "c907dfefc87fbda1a5c88abcda53bca06a59316d0e1414268db5b7c5cdf5af5b",
+      "size_bytes": 5754332
+    },
+    "amazon-book_test.npz": {
+      "sha256": "6e38af8805dcfec9ec577808c50668109d9064c832ca86111e2a34715be92303",
+      "size_bytes": 1607481
+    }
+  },
+  "gowalla": {
+    "gowalla_train.npz": {
+      "sha256": "5b21a452a66abc9cb28686694c1e1d3688d6a3d831c6f62764fbd48d7ba79c92",
+      "size_bytes": 1877034
+    },
+    "gowalla_test.npz": {
+      "sha256": "1746e1a6ccdde458e932d101efc9c1d2e876fba5094c525b3ac50ec78d4bc737",
+      "size_bytes": 565388
+    }
+  },
+  "lastfm": {
+    "lastfm_train.npz": {
+      "sha256": "9c4334099557e6aae1f98fdb9c18706e9e609992052ce47e4a6b5dc8e0fdfb86",
+      "size_bytes": 82066
+    },
+    "lastfm_test.npz": {
+      "sha256": "e43806448c94f68ff8a1bb59dfb16cf4b611e9c9ecddff9a1c6850d87cf11b2d",
+      "size_bytes": 25281
+    }
+  },
+  "ml20m": {
+    "ml20m_fit_train.npz": {
+      "sha256": "5edd2d516748bcbaa56b731a78a4b8d4ad2977103088a113b60ea1024a738630",
+      "size_bytes": 14122334
+    },
+    "ml20m_eval_in.npz": {
+      "sha256": "18c9d6a3f51d60d1c48f286cbc05a4437a6015f5b26c903b9675157a5470abba",
+      "size_bytes": 994416
+    },
+    "ml20m_eval_gt.npz": {
+      "sha256": "11135cc75fd437d8c857e0f1dece8c828084ba84b46895cb759fd97ab3201bee",
+      "size_bytes": 281429
+    }
+  }
+}

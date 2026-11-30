@@ -1,0 +1,303 @@
+{
+  "schema_version": "2.0.0",
+  "protocol_id": "cm_gegencf_paper_v2_20261124",
+  "status": "experiment_design_and_validation_diagnostic_contract_not_completed_paper_campaign",
+  "purpose": "Evaluate the current additive cavity/local/spectral/resolvent model with explicit controls, strong baselines and honest resource accounting.",
+  "datasets": ["lastfm", "gowalla", "yelp2018", "amazon-book", "ml20m"],
+  "primary_metric": "N@20",
+  "secondary_metric": "R@20",
+  "reported_metrics": ["R@10", "N@10", "R@20", "N@20"],
+  "split_seeds": [20261125, 20261126, 20261127, 20261128, 20261129],
+  "decomposition_seeds": [42, 43, 44, 45, 46],
+  "default_split_seed": 20261125,
+  "default_decomposition_seed": 42,
+  "seed_semantics": {
+    "split_seeds": "Each seed creates a new training-derived validation split; a full repeat refits and reselects configurations on that split.",
+    "decomposition_seeds": "Current adapter varies the randomized resolvent decomposition only; base scipy svds and calibration remain fixed at seed42.",
+    "inactive_seed_condition": "If the resolvent contribution is structurally zero, changing its decomposition seed is an inactive control, not independent full-model training.",
+    "no_seed_selection": "Report every registered seed. Never select a seed using validation or historical test accuracy."
+  },
+  "phase_policy": {
+    "default": "training_derived_validation",
+    "current_cli_contract": ["prepare", "plan", "run", "summarize"],
+    "current_scope": "Mechanism diagnostics, sensitivity, two dropout scenarios, resolvent-seed stability, isolated resource measurements and descriptive grouping.",
+    "future_scope": "Common-protocol external baseline adapters, complete equal-budget main comparison and repeated split-selection campaign.",
+    "original_test_run_entry": "Not provided by the current v2 mechanism runner",
+    "historical_test_status": "All five supplied original test sets have already been inspected; neither a new validation split nor a new output directory makes them fresh blind tests.",
+    "future_test_policy": "Only after an additional frozen campaign manifest; record all outcomes and prohibit feedback to model/configuration choice. Label a re-analysis of previously observed benchmarks."
+  },
+  "fit_split": {
+    "input_directory": "data/npz",
+    "train_only": true,
+    "validation_users": 10000,
+    "minimum_user_degree": 2,
+    "holdout_fraction": 0.2,
+    "holdout_count_rule": "min(degree-1,max(1,floor(.2*degree)))",
+    "sampling": "Without replacement, up to min(10000, eligible_users), with original row IDs preserved",
+    "transductive_datasets": ["lastfm", "gowalla", "yelp2018", "amazon-book"],
+    "transductive": {
+      "source_pattern": "{dataset}_train.npz",
+      "fit": "Remove sampled validation edges; all other training users/edges remain available",
+      "history": "Remaining fitting edges of sampled validation users",
+      "truth": "Only edges withheld from the original training file"
+    },
+    "strong_generalization": {
+      "dataset": "ml20m",
+      "source": "ml20m_fit_train.npz",
+      "fit": "Exclude all rows of sampled validation users from fitting",
+      "history": "Approximately80% of each excluded user's original training interactions",
+      "truth": "Remaining approximately20% interactions of those same excluded users",
+      "no_row_id_aliasing": true,
+      "fixed_item_columns": true
+    },
+    "required_artifacts": ["source_sha256", "split_manifest", "original_validation_user_ids", "original_fit_row_ids", "fit_matrix_sha256", "history_matrix_sha256", "truth_matrix_sha256"],
+    "checks": ["binary canonical CSR", "history/truth disjoint", "held-out labels absent from fitting graph", "ML fitting/validation users disjoint", "item universe unchanged", "history+truth reconstructs sampled source rows"],
+    "original_npz_mutation_allowed": false
+  },
+  "model_profiles": {
+    "original": {
+      "configuration_source": "configs/proposed_model.yaml",
+      "datasets": ["lastfm", "gowalla", "yelp2018", "amazon-book", "ml20m"],
+      "role": "Default fidelity anchor, not newly selected best configuration",
+      "default_backend": "numpy",
+      "default_device": "cpu"
+    },
+    "selected_ml": {
+      "datasets": ["ml20m"],
+      "base_profile": "original",
+      "overrides": {"eta_in": 0.25, "eta_out": 0.25, "r_res": 804, "mu_res": 0.01, "gamma_res": 0.7},
+      "historical_selection_manifest": "results/extension_20261124/ml20m_selected_test/final_test_manifest.json",
+      "role": "Additional explicitly labelled parameter profile; the historical selected result used a Torch backend variant",
+      "backend_must_be_explicit": true,
+      "historical_accuracy_reuse_allowed_as_new_run": false
+    }
+  },
+  "scoring_contract": {
+    "formula": "S = B2 - a*(w2_loc*B3 + w2_spec*B4) + R_res",
+    "components": {"B2": "Gauged, normalized first cavity signal", "B3": "Localized second cavity signal", "B4": "Spectral Gegenbauer tail signal", "a": "Training-anchored heuristic damping clipped to configured bounds", "R_res": "Separate additive low-rank resolvent correction"},
+    "normalization_term": "empirical spectral normalization",
+    "damping_term": "heuristic damping",
+    "forbidden_terminology": ["proven SURE-optimal coefficient", "certified Morozov discrepancy solution", "unconditional tail bound for nonlinear Top-M cavity propagation"],
+    "counterexample_policy": "The existing tail-bound counterexample invalidates using the old guarantee; retain it as a falsification test, not a passing guarantee."
+  },
+  "adapter_api": {
+    "class": "experiments.paper_model.PaperModel",
+    "signature": "PaperModel(config, intervention='full', seed=42, backend='numpy', device='cpu', filter_family='gegenbauer', matched_gain=False)",
+    "filter_arguments": "filter_family and matched_gain are separate constructor keyword arguments, not entries in the model config dictionary"
+  },
+  "execution": {
+    "default_profile": "original",
+    "cpu_reference": {"backend": "numpy", "device": "cpu", "threads": 1, "thread_environment": ["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"], "batch_size": 128, "native_kernel": true},
+    "ml_torch_variant": {"profile": "selected_ml", "backend": "torch", "device": "cuda", "batch_size": 128, "resolvent_q": 820, "retained_rank": 804, "svd_niter": 3, "role": "Separate backend/profile lane; never silently substitute for NumPy reference"},
+    "no_dense_full_item_gram": true,
+    "no_automatic_rank_reduction": true,
+    "no_automatic_candidate_pruning": true,
+    "out_of_memory": "Record failed or resource-limited; do not silently change rank, batch math, model or dataset scope",
+    "parallel_gpu_jobs": 1,
+    "pilot": {"dataset": "lastfm", "validation_users": 256, "split_seed": 20261125, "decomposition_seed": 42, "role": "Implementation/resource verification only; not a paper result or a tuning result"}
+  },
+  "evaluation": {
+    "ranking": "Full item catalog; exclude clean observed history; stable declared tie policy",
+    "valid_users": "Users with nonempty target rows, fixed before intervention or corruption",
+    "empty_corrupted_history": "Retain in the denominator; use the method's documented empty-input convention",
+    "saved_outputs": ["per_user_metrics", "valid_mask", "original_user_ids", "top20", "model_configuration", "input_hashes", "source_hashes", "backend", "actual_seed_scope", "status"],
+    "bootstrap": {"unit": "paired user differences", "resamples": 2000, "confidence": 0.95, "method": "percentile", "seed": 20261125, "interpretation": "Conditional on fixed dataset/split/configuration; not a substitute for split or decomposition variability"},
+    "multiple_seeds": "Average repeated decomposition metrics within each user before user-level inference; do not treat seed-by-user pairs as independent users",
+    "future_hypothesis_tests": {"tests": ["paired_t_two_sided", "wilcoxon_two_sided"], "correction": "Holm within each preregistered research-question family across datasets, contrasts, both metrics and tests", "alpha": 0.05, "direction": "Report mean difference separately from Wilcoxon signed-rank direction", "status": "Full-campaign reporting design, not a claim that every current diagnostic command emits corrected tests"}
+  },
+  "tuning_budget": {
+    "status": "future_main_comparison_campaign_not_implemented_equal_budget_search_claim",
+    "max_unique_candidates_per_algorithm_per_split": 24,
+    "same_validation_user_ids_across_algorithms": true,
+    "max_validation_users": 10000,
+    "selection": ["maximize N@20", "then maximize R@20", "then preregistered candidate order"],
+    "candidate_generation_seed": 20261125,
+    "candidate_manifest_required_before_evaluation": true,
+    "include_default_or_published_anchor": true,
+    "fewer_meaningful_candidates": "Run each unique candidate once and report the actual number; do not pad with duplicates",
+    "report": ["candidate definitions", "unique attempted trials", "completed trials", "failed trials", "validation user count", "total selection wall time", "chosen configuration"],
+    "not_an_equal_wall_time_claim": true,
+    "historical_36_point_nb_search": "Historical comparison only; not relabelled as a new24-candidate budget"
+  },
+  "baselines": [
+    {"id": "LGCN_IDE", "lane": "main", "implementation": "project implementation; no official-code label without direct verification"},
+    {"id": "TurboCF1", "lane": "main", "implementation": "project implementation, explicit polynomial coefficients"},
+    {"id": "TurboCF2", "lane": "main", "implementation": "project implementation, explicit polynomial coefficients"},
+    {"id": "TurboCF3", "lane": "main", "implementation": "project implementation, explicit polynomial coefficients and source differences"},
+    {"id": "GF_CF", "lane": "main", "mandatory_anchor": {"rank": 400, "niter": 2}, "implementation": "Pinned-author-equivalent factorized formula; rank48 only supplemental"},
+    {"id": "SVD_AE", "lane": "main", "mandatory_anchor": {"rank_rule": "floor(0.04*n_items)", "niter": 3}, "implementation": "Pinned-author-equivalent sparse factorization; full official rank retained"},
+    {"id": "MemGF_raw_official", "lane": "main", "source_commit": "ef70fc4826543f84d6ca5ba2a8e8c5f0becd626e", "implementation": "Original official recurrence, including its indexing and source coefficients", "orders": [1, 2, 3, 5], "historical_anchors": {"yelp2018": {"alpha": 0.55, "power": 0.9, "N": 5}, "amazon-book": {"alpha": 0.5, "power": 0.9, "N": 2}, "ml20m": {"alpha": 0.5, "power": [1.0, 1.1], "N": 2}}, "missing_paper_default": ["lastfm", "gowalla"]},
+    {"id": "MemGF_exact_polynomial", "lane": "implementation_diagnostic", "implementation": "Exact matrix-free polynomial with the same declared coefficient vector; separate from raw official recurrence", "coefficient_tracks": ["official_source", "paper_literal", "project"], "must_not_replace_raw_baseline_silently": true},
+    {"id": "BernoulliNB", "lane": "main", "year": 2026, "paper": "arXiv:2610.34402", "source_commit": "fc10bbc5c90b4db1a5a4744138a9d40a38b60f78", "implementation": "Exact blocked author formula, including all zero-cooccurrence contributions; no pruning"},
+    {"id": "MultinomialNB", "lane": "main", "year": 2026, "paper": "arXiv:2610.34402", "same_paper_as": "BernoulliNB", "implementation": "Exact blocked author formula, including empirical2 source-axis behavior; no pruning"}
+  ],
+  "external_adapter_status": "Separate verified baseline runners exist; integration into the new common split/budget CLI is future work, not asserted by this configuration.",
+  "interventions": ["full", "no_gauge", "no_cavity", "no_local", "no_spectral", "no_resolvent", "no_adaptive", "unit_radius", "raw_spectrum", "ridge_only", "spectral_only"],
+  "intervention_definitions": {
+    "full": "Unchanged selected profile, including its separately declared resolvent",
+    "no_gauge": "Set eta_in=eta_out=0; recalibrate training-only dependent anchors; keep every score branch",
+    "no_cavity": "Replace non-backtracking cavity propagation by its backtracking counterpart; keep gauge, localization, spectral branch and resolvent",
+    "no_local": "Remove only the local score term and its contribution to heuristic-damping/anchor dependencies; preserve spectral tail and resolvent",
+    "no_spectral": "Remove only B4 and its damping/anchor dependencies; preserve local term and resolvent",
+    "no_resolvent": "Remove only R_res; preserve gauge/cavity/local/spectral/damping",
+    "no_adaptive": "Set a=1; leave all other branches and hyperparameters fixed",
+    "unit_radius": "Replace the empirical normalization block by s=sigma1^2 and lambda=sigma^2/sigma1^2, without nonlinear spectral shrinkage; use consistent resolvent eigenvalues",
+    "raw_spectrum": "Diagnostic s=1 with raw sigma^2 spectrum; no clipping into[0,1]; not labelled a clean single-score-term ablation",
+    "ridge_only": "Positive global ridge scores on the resolvent basis, lambda/(lambda+mu), without subtracting lambda, gamma, cavity/local/Gegenbauer terms",
+    "spectral_only": "Positive global Gegenbauer filtering of the original gauged input on the base spectral basis; not the cavity-derived B4 tail alone"
+  },
+  "families": {
+    "strict_ablation": ["no_gauge", "no_cavity", "no_local", "no_spectral", "no_resolvent", "no_adaptive", "unit_radius"],
+    "same_base_polynomial": ["gegenbauer", "chebyshev", "legendre", "monomial"],
+    "lower_degree_control": ["linear"],
+    "standalone_global_diagnostics": ["ridge_only", "spectral_only"],
+    "normalization_stress": ["raw_spectrum"]
+  },
+  "suites": {
+    "accuracy": {
+      "research_question": "RQ1: Does the full current model improve full-ranking accuracy against strong configured controls?",
+      "status": "future_common_protocol_baseline_and24_candidate_campaign",
+      "datasets": "all5; report ML20M as a separate strong-generalization panel",
+      "main_baselines": ["LGCN_IDE", "TurboCF1", "TurboCF2", "TurboCF3", "GF_CF", "SVD_AE", "MemGF_raw_official", "BernoulliNB", "MultinomialNB"],
+      "separate_implementation_control": "MemGF_exact_polynomial",
+      "minimum_required": "All5 datasets, full SVD-AE/GF ranks, raw MemGF and two NB variants, identical validation IDs, frozen selected configs; publish failures and all actual trial counts"
+    },
+    "ablation": {
+      "research_question": "RQ2: Which individually active score mechanisms contribute under a fixed configuration?",
+      "status": "current_mechanism_runner_contract; validation diagnostics before full campaign",
+      "interventions": ["full", "no_gauge", "no_cavity", "no_local", "no_spectral", "no_resolvent", "no_adaptive", "unit_radius"],
+      "retune_each_ablation": false,
+      "dependent_state": "Recompute only deterministic training-derived state downstream of the intervened mechanism; freeze all other hyperparameters",
+      "report_active_flags": true,
+      "inactive_examples": {"original/amazon-book/no_resolvent": "gamma_res=0", "original/ml20m/no_adaptive": "clip_min=clip_max=1", "selected_ml/ml20m/no_adaptive": "clip_min=clip_max=1"},
+      "inactive_rule": "Determine structurally before scores; report identity/control rather than evidence of benefit or significance",
+      "minimum_required": "All active one-factor removals on all5 datasets plus expected-identity inactive controls; never disable resolvent accidentally with another module"
+    },
+    "filter_controls": {
+      "research_question": "RQ3: Does filter shape matter after controlling retained rank, degree and spectral gain magnitude?",
+      "status": "current_mechanism_runner_contract; controls require metadata checks",
+      "interventions": ["full", "spectral_only", "ridge_only", "raw_spectrum"],
+      "families": ["gegenbauer", "chebyshev", "legendre", "monomial", "linear"],
+      "matched_gain": [false, true],
+      "control_rank": 48,
+      "rank_overrides_for_standalone_controls": {"svd_rank": 48, "r_res": 48},
+      "shared_polynomial_controls": "Same retained base factors, same spectral arguments, same rank and degree4; only the polynomial family changes",
+      "linear_degree": 1,
+      "gain_match": "Multiply the candidate gain by RMS(reference Gegenbauer gains)/RMS(candidate gains) on retained fitting-graph modes; no label or score-based matching",
+      "degenerate_gain": "If the candidate RMS is zero, report unmatched/undefined; do not invent a scale",
+      "ridge_only_match": "Match pure ridge RMS to Gegenbauer evaluated at the same resolvent retained eigenvalues; record scale, target and actual RMS",
+      "ridge_only_limit": "Randomized resolvent basis differs from the ARPACK base basis. Even at equal rank/amplitude this is a supplemental global diagnostic, not an identical-basis family test",
+      "normalization_control": "Raw spectrum is a stability stress experiment; nonfinite output is a reported failure, not silently clipped",
+      "minimum_required": "Same-rank degree4 family comparison with matched/unmatched gain, degree1 linear control, separate positive ridge-only/global-Gegenbauer diagnostics"
+    },
+    "sensitivity": {
+      "research_question": "RQ4: Are validation responses stable around the chosen operating point?",
+      "status": "current_mechanism_runner_contract",
+      "phase": "training_derived_validation_only",
+      "one_axis_at_a_time": true,
+      "retain_full_curves": true,
+      "axes": {
+        "m_keep": [32, 64, 128, 256, 512],
+        "svd_rank": [16, 32, 48, 96, 192],
+        "w2_loc": [0.0, 0.25, 0.55, 1.0, 1.4],
+        "w2_spec": [0.0, 0.06, 0.1, 0.4, 0.6],
+        "r_res": [48, 192, 256, 512, 804],
+        "mu_res": [0.01, 0.05, 0.1, 0.25, 0.5, 1.0],
+        "gamma_res": [0.0, 0.25, 0.45, 0.7, 1.0, 1.3],
+        "tau_gegen": [0.0, 0.02, 0.05, 0.08, 0.15],
+        "c_morozov": [0.0, 0.01, 0.05, 0.1, 0.2],
+        "gauge_pair": [[0.0, 0.0], [0.08, 0.04], [0.08, 0.08], [0.25, 0.25], [0.5, 0.5]]
+      },
+      "inactive_axes": "If a parent score coefficient is zero, label the sweep inactive or show a separately declared active profile; never silently enable it",
+      "not_a_test_optimization_loop": true
+    },
+    "robustness": {
+      "research_question": "RQ5: How do graph missingness and observed-history missingness affect different model inputs?",
+      "status": "current_mechanism_runner_contract",
+      "fractions": [0.0, 0.1, 0.2, 0.3, 0.5],
+      "corruption_seeds": [20261125, 20261126, 20261127, 20261128, 20261129],
+      "coupled_randomness_across_models": true,
+      "nested_masks_across_fractions": true,
+      "freeze_hyperparameters_from_clean_validation": true,
+      "scenarios": {
+        "history_dropout": {"model_fit": "Fixed clean fitted state; isolated workers may deterministically reconstruct it from the clean graph, with fitted-state hashes required to equal the clean reference; never fit using corrupted query history", "score_input": "Delete observed-history edges only", "mask_history": "Original clean observed history", "targets": "Fixed clean targets", "valid_users": "Fixed clean target-derived mask; retain empty corrupted histories"},
+        "fit_dropout": {"model_fit": "Delete fitting-graph edges and refit all degrees, normalization, factors and calibration anchors for every corruption", "score_input": "Original clean observed history", "mask_history": "Original clean observed history", "targets": "Fixed clean targets", "meaning": "Isolated training-graph missingness with a fixed query; not simultaneous graph-and-history corruption"}
+      },
+      "zero_fraction_identity_required": true,
+      "minimum_required": "Separate two scenario curves on all5 datasets; matched clean0 point, all5 corruption seeds and no corrupted-data retuning"
+    },
+    "efficiency": {
+      "research_question": "RQ6a: What are actual independent-process resource costs at the reported model settings?",
+      "status": "current_isolated_mechanism_timing; external baseline timing follows adapter integration",
+      "backend": "cpu_reference",
+      "fresh_process_per_model_repeat": true,
+      "threads": 1,
+      "batch_size": 128,
+      "repetitions": 3,
+      "phases": ["fit_including_factorization_and_calibration", "prediction", "ranking_and_metrics", "total_wall_time"],
+      "resources": ["process_peak_RSS_MiB", "hardware", "thread_counts", "solver_and_rank", "precision"],
+      "missing_instrumentation": "Record unavailable, never infer a component time by subtracting unrelated measurements",
+      "gpu_lane": "Separate measured backend table with synchronized timing and CUDA allocated memory; no CPU/GPU speedup claim from mixed protocols",
+      "no_shared_cache_timing_claim": true,
+      "tuning_cost_reported_separately": true
+    },
+    "seed_stability": {
+      "research_question": "RQ6b: How sensitive are results to resolvent decomposition randomness and independently repeated validation splits?",
+      "status": "current_resolvent_seed_diagnostic; full split-reselection campaign planned",
+      "split_seed": 20261125,
+      "decomposition_seeds": [42, 43, 44, 45, 46],
+      "fixed_base_solver_and_calibration_seed": 42,
+      "no_resolvent_seed_effect_is_expected": true,
+      "report": ["all seed metrics", "mean", "standard deviation", "range", "active flag", "exact components randomized"],
+      "independent_split_campaign": "Repeat prepare and full fitting/selection for every split_seed; report separately from conditional resolvent-seed variance"
+    },
+    "subgroups": {
+      "research_question": "RQ7: Are gains concentrated in particular user-activity or item-popularity groups?",
+      "status": "Implemented descriptive summaries from completed saved predictions; no subgroup confidence intervals currently emitted",
+      "user_activity": {"cutpoints": "Quartiles of fitting-graph user degree", "assignment": "Clean observed-history degree; never target cardinality", "empty_history": "Worker records n_empty_query_users separately; no silent removal", "report": ["user_count", "R@20", "N@20"], "future_optional": "Paired group confidence intervals with a separately declared multiplicity family"},
+      "item_popularity": {"counts": "Fitting-graph item degree only", "tail": "Bottom80% of the fixed item universe ordered by (degree,item_id)", "head": "Remaining20%", "cold_items": "Separate zero-degree group, overlapping the tail; report item_count and relevant_edges", "ranking": "Keep the full candidate catalog; stratify relevant targets without reranking", "conditional_metrics": "Exclude users without relevant targets in that item group only from that group's metric; report denominators", "report": ["conditional R@20", "conditional N@20", "user_count", "relevant_edges", "item_count", "group_catalog_coverage@20", "full_catalog_coverage@20"]},
+      "claims": "Descriptive heterogeneity only, not a causal fairness guarantee"
+    }
+  },
+  "outputs": {
+    "root": "results/paper_v2_20261124",
+    "pilot_root": "results/paper_v2_pilot_20261124",
+    "run_identity": ["protocol_sha256", "source_sha256", "dataset", "split_seed", "profile", "intervention", "filter_family", "matched_gain", "decomposition_seed", "backend", "device"],
+    "immutable_after_start": true,
+    "tables": {"T1": "Dataset/split counts, actual hashes and protocol differences", "T2": "RQ1 accuracy with four transductive panels and separate ML panel", "T3": "RQ2 single-mechanism contrasts and structural active flags", "T4": "RQ3 rank/degree/gain/basis-controlled filters", "T5": "RQ6 isolated resource costs and exact randomized components", "T6": "RQ7 group counts and conditional metrics"},
+    "figures": {"F1": "Additive score decomposition and dependency diagram", "F2": "RQ4 training-validation response curves", "F3": "RQ5 two separately labelled corruption scenarios", "F4": "RQ6 decomposition-seed and split-seed variation in separate panels", "F5": "RQ7 user quartiles and item-tail differences"},
+    "all_values_require_completed_artifact": true,
+    "missing_results": "Use pending/failed/not_applicable; do not fill from old CSV or paper-reported values"
+  },
+  "existing_results_role": {
+    "paths": ["results/verification_20261123", "results/extension_20261124", "results/ml20m_train_validation_20261124_retry1"],
+    "role": "Historical anchored evidence, implementation checks and motivation; retain original CM, strong SVD-AE, raw MemGF, NB and selected-ML outcomes including losses",
+    "not_new_v2_results": true,
+    "aspirescope": "ASPIRE remains a code-equivalence and20-step efficiency pilot, not a completed benchmark accuracy row"
+  },
+  "claims_allowed": [
+    "A precisely named configuration/profile improves a stated metric on this evaluated benchmark when supported by its paired estimates.",
+    "Single active mechanisms have measurable conditional effects under fixed other hyperparameters.",
+    "Matched-rank, matched-gain polynomial controls isolate filter-shape differences on the same retained base spectrum.",
+    "The selected ML parameter/backend variant improved the historical original but did not uniformly outperform strong SVD-AE.",
+    "BNB and MNB are two variants from one2026 preprint, not two independent papers."
+  ],
+  "claims_rejected": [
+    "Fresh blind confirmation on previously inspected original test sets",
+    "Universal superiority, per-dataset victory required, or superiority inferred from a non-significant difference",
+    "Global fairness, causal subgroup benefits, or unproved robustness guarantees",
+    "A SURE-optimal damping rule, certified discrepancy principle, or the invalidated unconditional tail bound",
+    "Rank48 SVD-AE labelled a strong official-default comparator",
+    "Exact-polynomial MemGF silently replacing raw official-code MemGF",
+    "Full-model independent-seed replication when only the resolvent changes",
+    "Equal tuning time inferred from equal candidate caps",
+    "Whole-pipeline efficiency inferred from shared intermediate timing or a20-step pilot"
+  ],
+  "stop_and_reporting_rules": {
+    "win_loss": "Publish every frozen model/dataset outcome. Do not remove ML20M, a baseline, a seed or a subgroup because the proposed model loses.",
+    "stopping": "Complete the registered unique-candidate budget or record the exact resource/error stop; never stop after a favorable test result.",
+    "failures": "Preserve failed-run manifests, logs and partial outputs; an execution-only retry must identify its parent and unchanged scientific settings.",
+    "test_feedback": "No hyperparameter, candidate-list or paper-scope changes based on newly observed original-test performance.",
+    "no_large_run_in_this_design_task": true
+  }
+}

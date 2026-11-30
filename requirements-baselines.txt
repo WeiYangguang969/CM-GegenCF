@@ -1,0 +1,5 @@
+-r requirements.txt
+# Optional pinned-source reference checks. Fetch sources separately.
+torch==2.5.1
+tqdm>=4.64
+scikit-learn>=1.2

@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "status": "bounded_exploratory_redesign_not_a_final_paper_model",
+  "date": "2026-11-24",
+  "datasets": [
+    "amazon-book",
+    "gowalla"
+  ],
+  "split_root": "results/paper_v2_20261124/splits",
+  "split_seed": 20261125,
+  "partition_seed": 20261124,
+  "tuning_users": 1024,
+  "confirmation_users": 2048,
+  "batch_size": 32,
+  "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "primary_family": "nb_deflated",
+  "structural_families": {
+    "nb": {
+      "mode": "nb",
+      "deflate": false
+    },
+    "nb_deflated": {
+      "mode": "nb",
+      "deflate": true
+    },
+    "ordinary": {
+      "mode": "ordinary",
+      "deflate": false
+    },
+    "ordinary_deflated": {
+      "mode": "ordinary",
+      "deflate": true
+    },
+    "echo": {
+      "mode": "echo",
+      "deflate": false
+    },
+    "echo_deflated": {
+      "mode": "echo",
+      "deflate": true
+    }
+  },
+  "structural_grid": {
+    "beta": [
+      0.25,
+      0.75,
+      1.5
+    ],
+    "spectral_weight": [
+      0.0,
+      0.3,
+      0.6
+    ]
+  },
+  "fixed_structural_policy": {
+    "base": "per-dataset original gauge/normalization, rank48, TopM and Gegenbauer instance",
+    "gamma_res": 0.0,
+    "sure_clip_min": 1.0,
+    "sure_clip_max": 1.0,
+    "same_support": "all local modes use positiveTopM(first cavity) with ascending item-ID ties",
+    "ordinary": "(P-Diag(P))*TopM(c), matched support excludes last item selfreturns",
+    "echo": "ordinary-minus-nonbacktracking, a path-derived penalty; not claimed noise or unbiased correction",
+    "deflation": "orthogonal complement of retained right-singular span BEFORE output degree scaling",
+    "default_spectrum": "unchanged historical gain, not claimed superior polynomial"
+  },
+  "chebycf": {
+    "K": 8,
+    "eta": 512,
+    "beta": {
+      "amazon-book": 0.0,
+      "gowalla": 0.4
+    },
+    "phi": {
+      "amazon-book": 10.0,
+      "gowalla": 1.5
+    },
+    "phi_multipliers": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "alpha": [
+      0.0,
+      0.2,
+      0.5
+    ],
+    "seed": 2024,
+    "source": "https://github.com/chanwoo0806/ChebyCF",
+    "commit": "6961667fa45132dfe396df8be45fa49021037a03",
+    "budget": "9configsperdataset includingpublishedsettings; noexhaustivetuning; rank512versusstructural48disclosed"
+  },
+  "selection": {
+    "primary": "N@20",
+    "secondary": "R@20",
+    "ties": "ascendingcandidateid",
+    "candidate_count_per_family": 9,
+    "boundary_report": true,
+    "never_use_confirmation_to_select": true
+  },
+  "confirmation": {
+    "one_pass_after_both_datasets_selections_frozen": true,
+    "same_weight_controls": [
+      "nb_at_primary_weights",
+      "ordinary_deflated_at_primary_weights"
+    ],
+    "norm_matched_control": "nb_norm_matched: primary beta times tuning-query aggregate unweighted norm(nb_perp)/norm(nb); same primary spectral weight; exploratory",
+    "fixed_reference": "historical full CM config refitted on same fit; no retuning, not equal-budget optimizedcomparison",
+    "primary_pairs": [
+      [
+        "nb_deflated",
+        "nb"
+      ],
+      [
+        "nb_deflated",
+        "ordinary_deflated"
+      ]
+    ],
+    "primary_metric": "N@20",
+    "holm_family_size": 4,
+    "bootstrap_samples": 2000,
+    "no_original_test_files": true,
+    "interpretation": "Previously observed benchmark informs design; new disjoint validation users, not a new blind benchmark test"
+  },
+  "claim_limits": [
+    "Orthogonal projection identities do not prove ranking improvement or novelty",
+    "Deflation is interpreted beforedegreegauge; projected echoes may be negative",
+    "Samegridcounts do not guarantee equalcompute or sufficienttuning; recordboundarywinners",
+    "All null/negative outcomes retained; no literature numbers mixed with these runs"
+  ]
+}

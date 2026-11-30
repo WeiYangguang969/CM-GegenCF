@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "purpose": "CSCWD scoped method study: separate local direction from magnitude while preserving the historical model",
+  "datasets": ["amazon-book", "gowalla", "lastfm"],
+  "split_seed": 20261128,
+  "random_support_seed": 20261128,
+  "holdout": 0.2,
+  "populations": {
+    "amazon-book": {"tuning_users": 1024, "confirmation_users": 2048},
+    "gowalla": {"tuning_users": 1024, "confirmation_users": 2048},
+    "lastfm": {"tuning_users": 384, "confirmation_users": 1024}
+  },
+  "batch_size": 16,
+  "threads": 1,
+  "families": {
+    "normalized_topm": {"policy": "topm_nb", "mode": "norm"},
+    "normalized_degree": {"policy": "degree_nb", "mode": "norm"},
+    "normalized_random": {"policy": "random_nb", "mode": "norm"},
+    "normalized_full": {"policy": "full_nb", "mode": "norm"},
+    "normalized_ordinary": {"policy": "topm_ordinary", "mode": "norm"},
+    "raw_topm": {"policy": "topm_nb", "mode": "raw"},
+    "raw_full": {"policy": "full_nb", "mode": "raw"}
+  },
+  "normalized_beta": [0.0, 0.1, 0.3],
+  "raw_beta_multipliers": [0.0, 0.25, 1.0],
+  "spectral_weight_multipliers": [0.0, 0.5, 1.0],
+  "damping": "unit",
+  "local_budget": "unchanged per-dataset original m_keep",
+  "residual": "unchanged per-dataset original residual and fit",
+  "selection": {"primary": "N@20", "secondary": "R@20", "tie_break": "ascending candidate id", "candidates_per_family": 9},
+  "chebycf": {"K": 8, "phi_multipliers": [0.5, 1.0, 2.0], "alpha": [0.0, 0.2, 0.5], "seed": 2024, "lastfm_alpha": [0.0, 0.1, 0.3]},
+  "memgf": {"powers": [0.9, 1.0, 1.1], "orders": [1, 2, 5], "implementation": "pinned official Lanczos recurrence, not exact-polynomial replacement"},
+  "primary_pairs": [["normalized_topm", "normalized_degree"], ["normalized_topm", "normalized_random"], ["normalized_topm", "normalized_full"], ["normalized_topm", "raw_topm"]],
+  "primary_holm_size": 12,
+  "secondary_pairs": [["normalized_topm", "normalized_ordinary"], ["normalized_topm", "original"], ["normalized_topm", "chebycf"], ["normalized_topm", "memgf"], ["normalized_topm", "no_local_selected"], ["normalized_topm", "no_spectral_selected"]],
+  "secondary_holm_size": 18,
+  "bootstrap_samples": 2000,
+  "limits": [
+    "New training-derived edge holdout with prior evaluated user pools excluded; no original benchmark test input",
+    "No real collaborative-design deployment, team interaction data or business outcome is available",
+    "Nine candidates is a common count, not equal compute or exhaustive tuning; boundaries reported",
+    "Original configuration kept as fixed historical reference; calibrated models use unit damping and are separately identified",
+    "Normalized correction does not inherit the original one-sided localization certificate",
+    "Each dataset selection is frozen on tuning users before its confirmation scores are evaluated",
+    "One new split per dataset; no claim of independent multi-split replication",
+    "Shared intermediate execution times are not per-model deployment speedups",
+    "All positive, null and negative declared tests are retained; no grid expansion after confirmation"
+  ]
+}

@@ -1,0 +1,87 @@
+model_name: CM-GegenCF
+datasets:
+  lastfm:
+    alpha: 0.5
+    power: 0.9
+    eta_in: 0.08
+    eta_out: 0.08
+    w2_loc: 0.55
+    w2_spec: 0.06
+    m_keep: 128
+    svd_rank: 48
+    r_res: 192
+    mu_res: 0.25
+    gamma_res: 0.25
+    gegenbauer_alpha: 1.0
+    tau_gegen: 0.08
+    sure_clip_min: 0.75
+    sure_clip_max: 1.35
+    batch_size: 1880
+  gowalla:
+    alpha: 0.5
+    power: 0.9
+    eta_in: 0.45
+    eta_out: 0.25
+    w2_loc: 0.25
+    w2_spec: 0.096
+    m_keep: 256
+    svd_rank: 48
+    r_res: 512
+    mu_res: 0.15
+    gamma_res: 0.45
+    gegenbauer_alpha: 1.0
+    tau_gegen: 0.08
+    sure_clip_min: 0.75
+    sure_clip_max: 1.35
+    batch_size: 512
+  yelp2018:
+    alpha: 0.55
+    power: 0.9
+    eta_in: 0.08
+    eta_out: 0.0
+    w2_loc: 0.62
+    w2_spec: 0.408
+    m_keep: 128
+    svd_rank: 48
+    r_res: 256
+    mu_res: 0.35
+    gamma_res: 0.60
+    gegenbauer_alpha: 1.0
+    tau_gegen: 0.08
+    sure_clip_min: 0.75
+    sure_clip_max: 1.35
+    batch_size: 512
+  amazon-book:
+    alpha: 0.5
+    power: 0.9
+    eta_in: 0.08
+    eta_out: 0.0
+    w2_loc: 1.40
+    w2_spec: 0.60
+    m_keep: 256
+    svd_rank: 48
+    r_res: 48
+    mu_res: 0.25
+    gamma_res: 0.0
+    gegenbauer_alpha: 1.0
+    tau_gegen: 0.08
+    sure_clip_min: 0.75
+    sure_clip_max: 1.35
+    batch_size: 256
+  ml20m:
+    alpha: 0.5
+    power: 1.0
+    eta_in: 0.08
+    eta_out: 0.04
+    w2_loc: 0.35
+    w2_spec: 0.60
+    m_keep: 128
+    svd_rank: 48
+    r_res: 256
+    mu_res: 0.25
+    gamma_res: 0.70
+    gegenbauer_alpha: 1.0
+    tau_gegen: 0.08
+    sure_clip_min: 1.0
+    sure_clip_max: 1.0
+    batch_size: 256

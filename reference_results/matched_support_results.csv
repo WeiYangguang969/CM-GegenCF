@@ -1,0 +1,7 @@
+dataset,variant,users,R@20,N@20,support_count_min,support_count_max,support_edge_work_mean,support_edge_work_median,max_relative_B3_norm_error,norm_matching_failures,new_tuning_candidates,frozen_original_multiplier,scope
+amazon-book,original,2048,0.17991317304751772,0.15918247695163731,256,256,27500.52197265625,18934.5,0.0,0,0,True,"Existing diagnostic holdout; same middle-item count, not same path count"
+amazon-book,degree_norm_matched,2048,0.1789223855794678,0.15717185328898203,256,256,110467.6904296875,115408.0,3.454300489785049e-09,0,0,True,"Existing diagnostic holdout; same middle-item count, not same path count"
+amazon-book,random_norm_matched,2048,0.17904262298292903,0.15465262750617678,256,256,8890.24267578125,8652.0,9.438682784830829e-09,0,0,True,"Existing diagnostic holdout; same middle-item count, not same path count"
+gowalla,original,2048,0.21165907017910873,0.14172729320955646,250,256,12703.44140625,9565.0,0.0,0,0,True,"Existing diagnostic holdout; same middle-item count, not same path count"
+gowalla,degree_norm_matched,2048,0.2096481219993713,0.1409591274512417,250,256,63932.39404296875,68009.5,2.8688722680885308e-08,0,0,True,"Existing diagnostic holdout; same middle-item count, not same path count"
+gowalla,random_norm_matched,2048,0.21123201224299706,0.1412562422902458,250,256,7499.88623046875,7058.0,2.8688722680885308e-08,0,0,True,"Existing diagnostic holdout; same middle-item count, not same path count"

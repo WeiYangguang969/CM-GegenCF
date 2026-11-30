@@ -1,0 +1,5 @@
+dataset,contrast,mean_delta,ci95_low,ci95_high,paired_t_p,holm_p_original_family16,bootstrap_samples,bootstrap_seed,positive_significant,scope
+amazon-book,original - degree_norm_matched,0.002010623662655465,-0.0004095484287831675,0.004315415776653135,0.10404989593195306,1.0,2000,20261148,False,Previously declared exploratory contrast; original family of 16 retained
+amazon-book,original - random_norm_matched,0.004529849445460492,0.0023109325208434664,0.006772543820441926,4.642170294246611e-05,0.0006499038411945256,2000,20261149,True,Previously declared exploratory contrast; original family of 16 retained
+gowalla,original - degree_norm_matched,0.0007681657583145864,9.250566141126332e-05,0.0014326981995977748,0.027297159421971466,0.35486307248562904,2000,20261248,False,Previously declared exploratory contrast; original family of 16 retained
+gowalla,original - random_norm_matched,0.00047105091931060506,-0.00025845602822585157,0.0011605307678916143,0.18795935141348025,1.0,2000,20261249,False,Previously declared exploratory contrast; original family of 16 retained

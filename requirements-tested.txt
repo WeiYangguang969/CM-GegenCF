@@ -1,0 +1,10 @@
+# Versions present during the Windows release validation; not a cross-platform lockfile.
+numpy==1.26.4
+scipy==1.12.0
+pandas==2.3.3
+PyYAML==6.0.3
+psutil==7.2.2
+torch==2.5.1+cu121
+matplotlib==3.10.9
+tqdm==4.68.3
+scikit-learn==1.7.2

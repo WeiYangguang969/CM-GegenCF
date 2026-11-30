@@ -1,0 +1,3 @@
+# Preserve source and reference-result bytes across platforms so the release
+# SHA-256 manifest remains valid after a Git checkout.
+* -text

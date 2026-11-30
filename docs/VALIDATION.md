@@ -26,3 +26,7 @@ The standalone model entry point was also run on the existing supplied LastFM ma
 All four aggregate metrics agree within 1e-12. This verifies numerical reproduction on those inputs; it is not an independent-dataset generalization result. Input file SHA256 values match `configs/expected_data_sha256.json`.
 
 Linux/GCC instructions are provided but were not executed during this Windows release check. macOS is not a validated build target. Optional full-data and upstream-source tests require their documented inputs.
+
+## Manuscript evidence supplement
+
+The later manuscript review added five aggregate CSVs (progressive construction, direct score-term removals, and calibration results/primary/secondary comparisons) and three frozen calibration-selection JSON files. Each was copied byte-for-byte from its archived result. No model code or measured values changed, and no new experiment is claimed. The population and protocol distinctions are documented in `reference_results/README.md`.

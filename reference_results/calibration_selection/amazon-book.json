@@ -1,0 +1,183 @@
+{
+  "frozen_utc": "2026-11-24T09:42:24.321847+00:00",
+  "manifest_sha256": "a6eec1ecc273db9a5d592b803f2284f1d059361230d816bc187b62cfa73241b4",
+  "tuning_result_sha256": "e9a76ba098c7d7747cc82ba730413f8c4677a64b3f7f5a59dab74a81bccd9fc8",
+  "selection": {
+    "chebycf": {
+      "id": "chebycf_p2a1",
+      "family": "chebycf",
+      "kind": "chebycf",
+      "phi": 20.0,
+      "alpha": 0.2,
+      "tuning_means": {
+        "R@10": 0.1312782893083826,
+        "N@10": 0.14953270968585528,
+        "R@20": 0.18203683814420782,
+        "N@20": 0.16332410915429033
+      }
+    },
+    "memgf": {
+      "id": "memgf_p0o1",
+      "family": "memgf",
+      "kind": "memgf",
+      "power": 0.9,
+      "order": 2,
+      "tuning_means": {
+        "R@10": 0.13145854151423295,
+        "N@10": 0.14495607922202397,
+        "R@20": 0.18185296893868372,
+        "N@20": 0.15952835210957197
+      }
+    },
+    "normalized_degree": {
+      "id": "normalized_degree_b1g2",
+      "family": "normalized_degree",
+      "kind": "calibrated",
+      "policy": "degree_nb",
+      "mode": "norm",
+      "beta": 0.1,
+      "gamma": 0.6,
+      "damping": "unit",
+      "tuning_means": {
+        "R@10": 0.12833017139633246,
+        "N@10": 0.14063779538913065,
+        "R@20": 0.1782489894278495,
+        "N@20": 0.15559709792583518
+      }
+    },
+    "normalized_full": {
+      "id": "normalized_full_b1g2",
+      "family": "normalized_full",
+      "kind": "calibrated",
+      "policy": "full_nb",
+      "mode": "norm",
+      "beta": 0.1,
+      "gamma": 0.6,
+      "damping": "unit",
+      "tuning_means": {
+        "R@10": 0.12819985734430614,
+        "N@10": 0.14089737425795018,
+        "R@20": 0.18151832126297524,
+        "N@20": 0.1570728932335992
+      }
+    },
+    "normalized_ordinary": {
+      "id": "normalized_ordinary_b2g2",
+      "family": "normalized_ordinary",
+      "kind": "calibrated",
+      "policy": "topm_ordinary",
+      "mode": "norm",
+      "beta": 0.3,
+      "gamma": 0.6,
+      "damping": "unit",
+      "tuning_means": {
+        "R@10": 0.1349914816896993,
+        "N@10": 0.147884229508354,
+        "R@20": 0.18591229857332375,
+        "N@20": 0.16266361950657593
+      }
+    },
+    "normalized_random": {
+      "id": "normalized_random_b0g2",
+      "family": "normalized_random",
+      "kind": "calibrated",
+      "policy": "random_nb",
+      "mode": "norm",
+      "beta": 0.0,
+      "gamma": 0.6,
+      "damping": "unit",
+      "tuning_means": {
+        "R@10": 0.12669890300663095,
+        "N@10": 0.13849340326663004,
+        "R@20": 0.1811921997638558,
+        "N@20": 0.15552417274942934
+      }
+    },
+    "normalized_topm": {
+      "id": "normalized_topm_b2g0",
+      "family": "normalized_topm",
+      "kind": "calibrated",
+      "policy": "topm_nb",
+      "mode": "norm",
+      "beta": 0.3,
+      "gamma": 0.0,
+      "damping": "unit",
+      "tuning_means": {
+        "R@10": 0.1323503941057136,
+        "N@10": 0.14344887078253646,
+        "R@20": 0.18642023488832452,
+        "N@20": 0.16005933538391057
+      }
+    },
+    "raw_full": {
+      "id": "raw_full_b1g2",
+      "family": "raw_full",
+      "kind": "calibrated",
+      "policy": "full_nb",
+      "mode": "raw",
+      "beta": 0.35,
+      "gamma": 0.6,
+      "damping": "unit",
+      "tuning_means": {
+        "R@10": 0.1283085611154974,
+        "N@10": 0.1414464231609744,
+        "R@20": 0.1794743374960237,
+        "N@20": 0.1570629914976825
+      }
+    },
+    "raw_topm": {
+      "id": "raw_topm_b2g1",
+      "family": "raw_topm",
+      "kind": "calibrated",
+      "policy": "topm_nb",
+      "mode": "raw",
+      "beta": 1.4,
+      "gamma": 0.3,
+      "damping": "unit",
+      "tuning_means": {
+        "R@10": 0.133166130818208,
+        "N@10": 0.14525073354669488,
+        "R@20": 0.18665593472622208,
+        "N@20": 0.1618882862755806
+      }
+    }
+  },
+  "boundary": {
+    "chebycf": {
+      "phi": true,
+      "alpha": false
+    },
+    "memgf": {
+      "power": true,
+      "order": false
+    },
+    "normalized_degree": {
+      "beta": false,
+      "gamma": true
+    },
+    "normalized_full": {
+      "beta": false,
+      "gamma": true
+    },
+    "normalized_ordinary": {
+      "beta": true,
+      "gamma": true
+    },
+    "normalized_random": {
+      "beta": true,
+      "gamma": true
+    },
+    "normalized_topm": {
+      "beta": true,
+      "gamma": true
+    },
+    "raw_full": {
+      "beta": false,
+      "gamma": true
+    },
+    "raw_topm": {
+      "beta": true,
+      "gamma": false
+    }
+  }
+}

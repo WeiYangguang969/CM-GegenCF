@@ -91,8 +91,8 @@
     },
     {
       "path": "docs/VALIDATION.md",
-      "bytes": 2528,
-      "sha256": "34d75f860cb1c0aa7c386a659e6bd38e605855f095754c852dcf81b37a4f62d8"
+      "bytes": 3033,
+      "sha256": "7352ae749088d2c991a4c398f2361776e66e8d20c7d7f6df13b85aebde936209"
     },
     {
       "path": "environment.yml",
@@ -195,6 +195,36 @@
       "sha256": "65e5a8161d17226e9cd956a3564a3897f7a9171101a03cfbb213ee7c2dfa122f"
     },
     {
+      "path": "reference_results/calibration_confirmation_results.csv",
+      "bytes": 4382,
+      "sha256": "e6b68ee09ea554471c26570df667616d938dfbae8b5c746f59d3f553c58d4429"
+    },
+    {
+      "path": "reference_results/calibration_primary_comparisons.csv",
+      "bytes": 2206,
+      "sha256": "853e825ce7fce115037710d42f87b03ffa932eccdf6ed2f4f944ccc39314a64c"
+    },
+    {
+      "path": "reference_results/calibration_secondary_comparisons.csv",
+      "bytes": 3319,
+      "sha256": "77d7ac28ac4c3c3397f60d0b6be9e3936236e78cbe7c8e59797e7676ef1cf237"
+    },
+    {
+      "path": "reference_results/calibration_selection/amazon-book.json",
+      "bytes": 4662,
+      "sha256": "c94d5a3c4b192f286e8621ac0233f6dcb55163be48d20acf578e36e95a91011b"
+    },
+    {
+      "path": "reference_results/calibration_selection/gowalla.json",
+      "bytes": 4682,
+      "sha256": "32386ad06ba6cf5ffe7c3a66e59e3925aab9c4be1ca868be23da20225338fa70"
+    },
+    {
+      "path": "reference_results/calibration_selection/lastfm.json",
+      "bytes": 4677,
+      "sha256": "0b06dd12998bf5bd54296c3911a46307f676e55fa51f697a9fec19807c687af8"
+    },
+    {
       "path": "reference_results/dataset_statistics.csv",
       "bytes": 812,
       "sha256": "f03f3a059bb9fc5cb4af8bca5bfa2e010f885b0f9f6cfebf46dbebc8e8206caf"
@@ -215,9 +245,19 @@
       "sha256": "10215b4508446aec6cd12fdc573fad2bede17933e382199a6d96edcafa523c47"
     },
     {
+      "path": "reference_results/progressive_construction.csv",
+      "bytes": 6092,
+      "sha256": "b064221c2ec48d4d1331109dc462b3a31751ca00d7cec7300667729a188a55db"
+    },
+    {
       "path": "reference_results/README.md",
-      "bytes": 1445,
-      "sha256": "7bc3ea1ef49ddbb267691dbe0648001c624048f922a0ebdc1fa8956d92ec55e2"
+      "bytes": 3435,
+      "sha256": "01664450928b4782d280f8a0c7c7c1fe45c55c4ed4b7b0082a4983552b1cca8a"
+    },
+    {
+      "path": "reference_results/score_term_removals.csv",
+      "bytes": 1263,
+      "sha256": "b3a10c8243e062cec847f6ec15dbcde1e7d3ddafcc072f48affd8f6feef45585"
     },
     {
       "path": "reference_results/support_budget_sensitivity.csv",

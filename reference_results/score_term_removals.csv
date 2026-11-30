@@ -1,0 +1,7 @@
+dataset,variant,R@10,N@10,R@20,N@20,source,source_selector
+amazon-book,original,0.12958085337965441,0.14614187974821283,0.17991317304751772,0.15918247695163731,results/original_design_20261124/mechanism_results.csv,dataset=amazon-book;variant=original
+amazon-book,no_local_frozen,0.13022744133093478,0.14513468789973966,0.18355707755968448,0.16034738269922513,results/original_design_20261124/mechanism_results.csv,dataset=amazon-book;variant=no_local_frozen
+amazon-book,no_spectral_frozen,0.13454291837123142,0.15006720385396857,0.1890761010743016,0.16518321052192939,results/original_design_20261124/mechanism_results.csv,dataset=amazon-book;variant=no_spectral_frozen
+gowalla,original,0.14790419717240252,0.12140067807168042,0.21165907017910873,0.14172729320955646,results/original_design_20261124/mechanism_results.csv,dataset=gowalla;variant=original
+gowalla,no_local_frozen,0.147267604640565,0.12082674434791128,0.2114258508820006,0.14130520374751412,results/original_design_20261124/mechanism_results.csv,dataset=gowalla;variant=no_local_frozen
+gowalla,no_spectral_frozen,0.14717302099974208,0.12050097462205182,0.21094677648894586,0.1412393099656553,results/original_design_20261124/mechanism_results.csv,dataset=gowalla;variant=no_spectral_frozen
